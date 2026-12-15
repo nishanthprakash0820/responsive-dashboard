@@ -1,0 +1,240 @@
+
+/* DESIGN TOKENS */
+
+:root {
+    /* Brand colours */
+    --primary-color: #172554;
+    --secondary-color: #2563eb;
+    --background-color: #f1f5f9;
+    --card-color: #ffffff;
+    --text-color: #1e293b;
+    --muted-color: #64748b;
+
+    /* Typography */
+    --font-family: Arial, sans-serif;
+    --heading-size: 24px;
+    --body-size: 16px;
+
+    /* Spacing */
+    --space-small: 8px;
+    --space-medium: 16px;
+    --space-large: 24px;
+    --space-extra-large: 32px;
+
+    /* Border radius */
+    --radius-small: 6px;
+    --radius-medium: 12px;
+    --radius-large: 20px;
+}
+
+/* BASIC PAGE STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: var(--body-size);
+}
+
+/* HEADER */
+
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: var(--space-large);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-medium);
+}
+
+.header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-medium);
+}
+
+.header nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard {
+    padding: var(--space-large);
+}
+
+.welcome {
+    margin-bottom: var(--space-large);
+}
+
+/* STATISTIC CARDS */
+
+.stat-card {
+    background-color: var(--card-color);
+    padding: var(--space-large);
+    border-radius: var(--radius-medium);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: var(--space-medium);
+}
+
+/* FOOTER */
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: var(--space-medium);
+}
+
+/* RESPONSIVE DASHBOARD GRID */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-large);
+}
+
+/* TABLET - 768px */
+
+@media (min-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* DESKTOP - 1024px */
+
+@media (min-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* SMALL MOBILE - 320px */
+
+@media (max-width: 320px) {
+    .dashboard {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 12px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+}
+
+/* LARGE DESKTOP - 1440px */
+
+@media (min-width: 1440px) {
+    .dashboard {
+        max-width: 1400px;
+        margin: auto;
+    }
+}
+/* MODERN CARD EFFECTS */
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* CARD HOVER EFFECT */
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* NAVIGATION HOVER EFFECT */
+
+.header nav a {
+    padding: 8px 12px;
+    border-radius: var(--radius-small);
+    transition: background-color 0.25s ease;
+}
+
+.header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+/* DARK THEME VARIABLES */
+
+body.dark-theme {
+    --background-color: #0f172a;
+    --card-color: #1e293b;
+    --text-color: #f8fafc;
+    --muted-color: #cbd5e1;
+}
+
+/* DARK THEME CARD BORDER */
+
+body.dark-theme .stat-card {
+    border-color: #334155;
+}
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 767px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header nav {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .header nav a {
+        padding: 8px;
+    }
+
+    .dashboard {
+        padding: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        min-width: 0;
+    }
+}
+
+/* PREVENT HORIZONTAL OVERFLOW */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+}
+
+.dashboard,
+.stats-grid,
+.stat-card {
+    min-width: 0;
+}
