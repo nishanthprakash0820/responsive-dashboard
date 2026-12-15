@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Enterprise Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Enterprise Dashboard</h1>
+        <button id="theme-toggle" type="button">Switch Theme</button>
+
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#">Employees</a>
+            <a href="#">Reports</a>
+            <a href="#">Settings</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <h2>Welcome Back!</h2>
+            <p>Here is your business overview.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <h3>Total Employees</h3>
+                <p>120</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Active Projects</h3>
+                <p>15</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Completed Tasks</h3>
+                <p>85</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Monthly Revenue</h3>
+                <p>₹2,50,000</p>
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Copyright 2026 Enterprise Dashboard</p>
+    </footer>
+<script>
+    const themeButton = document.getElementById("theme-toggle");
+
+    themeButton.addEventListener("click", function () {
+        document.body.classList.toggle("dark-theme");
+
+        if (document.body.classList.contains("dark-theme")) {
+            themeButton.textContent = "Switch to Light Mode";
+        } else {
+            themeButton.textContent = "Switch to Dark Mode";
+        }
+    });
+</script>
+</body>
+</html>
